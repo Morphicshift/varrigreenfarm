@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<title>Varri Family Photos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c12;color:#f5c518;font-family:Barlow,Verdana,Arial,sans-serif;font-weight:600;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 48px}
+h1{font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;letter-spacing:2px;font-size:clamp(2em,6vw,3.6em);margin:0 0 8px;text-align:center;color:#f5c518}
+.sub{text-align:center;color:#39ff14;text-shadow:0 0 6px rgba(57,255,20,.4);font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.2em;margin:0 0 28px;font-size:clamp(.9em,2vw,1.2em)}
+#gate{max-width:420px;margin:40px auto 0;text-align:center}
+#gate p{line-height:1.5;font-size:1.05em}
+#gate label{display:block;color:#33cc33;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-size:1.2em;margin:16px 0 6px;text-align:left}
+#gate input{width:100%;background:#0d2a1b;color:#ffd700;border:1px solid #f5a623;border-radius:5px;padding:10px 12px;font:600 1.1em Barlow,Verdana,Arial,sans-serif}
+#gate input:focus,button:focus-visible{outline:3px solid #ffd700;outline-offset:2px}
+#gate button,.dl{color:#f5c518;background:transparent;padding:9px 22px;border:2px solid #f5c518;border-radius:5px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;font-size:1.1em;letter-spacing:.5px;cursor:pointer}
+#gate button:hover,.dl:hover{background:#f5c518;color:#071c12}
+#err{color:#ff8a65;min-height:1.4em;margin:12px 0 0}
+#gallery{display:none}
+.album{margin:8px 0 36px}
+.album h2{color:#f5a623;font-size:1.45em;margin:0 0 12px;text-align:center}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.grid button{width:calc((100% - 36px)/4);flex:0 0 calc((100% - 36px)/4);padding:0;border:1px solid #f5a623;border-radius:4px;background:rgba(0,0,0,.55);cursor:pointer;aspect-ratio:1;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.grid button:hover img,.grid button:focus-visible img{transform:scale(1.06)}
+@media (max-width:980px){.grid button{width:calc((100% - 24px)/3);flex-basis:calc((100% - 24px)/3)}}
+@media (max-width:640px){.grid{gap:8px}.grid button{width:calc((100% - 8px)/2);flex-basis:calc((100% - 8px)/2)}}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:100}
+.lb.open{display:flex}
+.lb .inner{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+.lb img{max-width:calc(100vw - 32px);max-height:calc(100vh - 160px);width:auto;height:auto;border-radius:4px}
+.lb .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lb .count{color:#ffd700}
+.lb .x,.lb .navbtn{position:absolute;background:rgba(0,0,0,.5);color:#ffd700;border:1px solid #f5a623;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer}
+.lb .x{top:12px;right:12px}
+.lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb .next{right:12px;top:50%;transform:translateY(-50%)}
+.lb .x:hover,.lb .navbtn:hover{background:#f5a623;color:#0b1a0b}
+.dl{display:inline-block;text-decoration:none;padding:8px 16px;font-size:1em}
+@media (max-width:560px){.lb .prev,.lb .next{top:auto;bottom:8px;transform:none}.lb img{max-height:calc(100vh - 200px)}}
+body.lb-on{overflow:hidden}
+.ph{width:100%;height:100%;background:rgba(245,166,35,.12)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Varri Family Photos</h1>
+  <p class="sub">A private family album</p>
+  <form id="gate" autocomplete="off">
+    <p>This page is for family. Enter the password to see the photos.</p>
+    <label for="pw">Password</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" required>
+    <p style="margin:18px 0 0"><button type="submit">Open album</button></p>
+    <p id="err" role="status" aria-live="polite"></p>
+  </form>
+  <div id="gallery"></div>
+</div>
+<div class="lb" id="lb" hidden>
+  <button type="button" class="x" id="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="navbtn prev" id="lb-prev" aria-label="Previous">&lsaquo;</button>
+  <button type="button" class="navbtn next" id="lb-next" aria-label="Next">&rsaquo;</button>
+  <div class="inner">
+    <img id="lb-img" alt="">
+    <div class="bar">
+      <span class="count" id="lb-count"></span>
+      <a class="dl" id="lb-dl" download>Download</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const gate = document.getElementById('gate');
+  const err = document.getElementById('err');
+  const gallery = document.getElementById('gallery');
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbCount = document.getElementById('lb-count');
+  const lbDl = document.getElementById('lb-dl');
+  let key = null;
+  let allPhotos = [];
+  let lbIndex = 0;
+  let lbUrl = null;
+  const thumbUrls = new Map();
+
+  async function deriveKey(password, salt, iter){
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      {name:'PBKDF2', salt, iterations:iter, hash:'SHA-256'},
+      material,
+      {name:'AES-GCM', length:256},
+      false,
+      ['decrypt']
+    );
+  }
+
+  async function decryptBuf(buf){
+    const iv = buf.slice(0, 12);
+    const data = buf.slice(12);
+    return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, data));
+  }
+
+  async function fetchDecrypted(path){
+    const res = await fetch(path, {cache:'force-cache'});
+    if(!res.ok) throw new Error('missing');
+    return decryptBuf(await res.arrayBuffer());
+  }
+
+  function blobUrl(bytes, type){
+    return URL.createObjectURL(new Blob([bytes], {type:type||'image/jpeg'}));
+  }
+
+  function render(manifest){
+    gallery.innerHTML = '';
+    allPhotos = [];
+    manifest.albums.forEach(album => {
+      const sec = document.createElement('section');
+      sec.className = 'album';
+      const h = document.createElement('h2');
+      h.textContent = album.name;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      album.photos.forEach(photo => {
+        const idx = allPhotos.length;
+        allPhotos.push(photo);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.idx = String(idx);
+        btn.dataset.id = photo.id;
+        const ph = document.createElement('div');
+        ph.className = 'ph';
+        btn.appendChild(ph);
+        btn.addEventListener('click', () => openLb(idx));
+        grid.appendChild(btn);
+      });
+      sec.appendChild(h);
+      sec.appendChild(grid);
+      gallery.appendChild(sec);
+    });
+    gate.style.display = 'none';
+    gallery.style.display = 'block';
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        const btn = entry.target;
+        io.unobserve(btn);
+        loadThumb(btn);
+      });
+    }, {rootMargin:'200px'});
+    gallery.querySelectorAll('.grid button').forEach(btn => io.observe(btn));
+  }
+
+  async function loadThumb(btn){
+    const id = btn.dataset.id;
+    try{
+      let url = thumbUrls.get(id);
+      if(!url){
+        const bytes = await fetchDecrypted('enc/t/' + id + '.enc');
+        url = blobUrl(bytes);
+        thumbUrls.set(id, url);
+      }
+      const img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = url;
+      btn.innerHTML = '';
+      btn.appendChild(img);
+    }catch(e){
+      btn.classList.add('fail');
+    }
+  }
+
+  async function openLb(idx){
+    lbIndex = idx;
+    const photo = allPhotos[idx];
+    lb.hidden = false;
+    lb.classList.add('open');
+    document.body.classList.add('lb-on');
+    lbCount.textContent = (idx+1) + ' / ' + allPhotos.length;
+    lbImg.removeAttribute('src');
+    if(lbUrl){ URL.revokeObjectURL(lbUrl); lbUrl = null; }
+    try{
+      const bytes = await fetchDecrypted('enc/l/' + photo.id + '.enc');
+      lbUrl = blobUrl(bytes);
+      lbImg.src = lbUrl;
+      lbImg.alt = photo.name || '';
+      lbDl.href = lbUrl;
+      lbDl.download = photo.name || (photo.id + '.jpg');
+    }catch(e){
+      lbCount.textContent = 'Could not open this photo.';
+    }
+  }
+
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.hidden = true;
+    document.body.classList.remove('lb-on');
+    if(lbUrl){ URL.revokeObjectURL(lbUrl); lbUrl = null; }
+    lbImg.removeAttribute('src');
+  }
+
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  document.getElementById('lb-prev').addEventListener('click', () => openLb((lbIndex-1+allPhotos.length)%allPhotos.length));
+  document.getElementById('lb-next').addEventListener('click', () => openLb((lbIndex+1)%allPhotos.length));
+  lb.addEventListener('click', ev => { if(ev.target === lb) closeLb(); });
+  document.addEventListener('keydown', ev => {
+    if(!lb.classList.contains('open')) return;
+    if(ev.key === 'Escape') closeLb();
+    if(ev.key === 'ArrowLeft') openLb((lbIndex-1+allPhotos.length)%allPhotos.length);
+    if(ev.key === 'ArrowRight') openLb((lbIndex+1)%allPhotos.length);
+  });
+
+  gate.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    err.textContent = '';
+    const password = document.getElementById('pw').value;
+    try{
+      const kdf = await (await fetch('kdf.json')).json();
+      const salt = new Uint8Array(kdf.salt.match(/.{1,2}/g).map(h => parseInt(h,16)));
+      key = await deriveKey(password, salt, kdf.iter);
+      const plain = await fetchDecrypted('manifest.enc');
+      const manifest = JSON.parse(new TextDecoder().decode(plain));
+      const count = manifest.albums.reduce((n,a) => n + a.photos.length, 0);
+      if(!manifest.albums || count < 1) throw new Error('empty');
+      render(manifest);
+    }catch(e){
+      key = null;
+      gallery.style.display = 'none';
+      gallery.innerHTML = '';
+      err.textContent = 'That password did not work.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

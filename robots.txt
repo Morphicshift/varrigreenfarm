@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /visitors.html
+Disallow: /family/
 
 Sitemap: https://www.varrigreenfarm.com/sitemap.xml
