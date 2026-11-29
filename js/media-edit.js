@@ -46,12 +46,22 @@
     for (var i = 0; i < albums.length; i++) if (albums[i].id === 'books') already = true;
     if (!already) albums.push({ kind: 'videos', id: 'books', label: 'Banned book readings', list: bookSlot.getAttribute('data-list') });
   }
-  /* Standalone stills on the workshops page (classroom / hug photos). */
+  /* Standalone stills (workshops page photos, farm-project photos, event photos). */
   var extras = [];
   var stillsSlot = document.getElementById('workshop-stills');
   var stillsList = (stillsSlot && stillsSlot.getAttribute('data-list')) || (document.body.getAttribute('data-stills-list') || '');
   if (!stillsList && /childrens-workshops\.html$/i.test(location.pathname)) stillsList = 'media/workshops-stills.json';
-  if (!albums.length && !extras.length && !stillsList) return;
+  if (stillsList) albums.push({ kind: 'stills', id: 'stills-workshops', label: 'Page photos', list: stillsList });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-stills]'), function (slot, idx) {
+    var url = slot.getAttribute('data-stills') || '';
+    if (!url) return;
+    var lab = slot.getAttribute('data-label') || ('Page photos' + (idx ? ' ' + (idx + 1) : ''));
+    var id = 'stills-' + url.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
+    var already = false;
+    for (var i = 0; i < albums.length; i++) if (albums[i].list === url) already = true;
+    if (!already) albums.push({ kind: 'stills', id: id, label: lab, list: url });
+  });
+  if (!albums.length && !extras.length) return;
 
   var css = document.createElement('style');
   css.textContent = '#vgf-media-edit{max-width:1100px;margin:16px auto;padding:12px 14px;border:1px solid #f5a623;border-radius:6px;background:rgba(0,0,0,.55);text-align:center}' +
@@ -74,7 +84,7 @@
   var tabHtml = albums.map(function (a, i) {
     return '<button type="button" class="tab' + (i === 0 ? ' on' : '') + '" data-id="' + a.id + '">' + a.label + '</button>';
   }).join('');
-  if (extras.length || stillsList) tabHtml += '<button type="button" class="tab' + (albums.length ? '' : ' on') + '" data-id="extras">Page photos</button>';
+
   box.innerHTML = '<p>Website photo and video editing is on. A red Delete removes that item from the public page.</p>' +
     '<p><label class="add" id="vgf-add-wrap">Add photos<input id="vgf-mfile" type="file" accept="image/*" multiple></label></p>' +
     '<p id="vgf-mtabs">' + tabHtml + '</p>' +
@@ -209,6 +219,17 @@
     });
   }
 
+  function listStills(album) {
+    return fetch(album.list, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('Could not load the photo list.');
+      return r.json();
+    }).then(function (list) {
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (it) { return it && typeof it === 'object' && safeRel(it.src); })
+        .map(function (it) { return { name: it.src, path: it.src, thumb: it.src, label: it.caption || it.alt || it.src }; });
+    });
+  }
+
   function listExtras() {
     if (stillsList) {
       return fetch(stillsList, { cache: 'no-store' }).then(function (r) {
@@ -235,6 +256,7 @@
     var job;
     if (current.id === 'extras') job = Promise.resolve(listExtras());
     else if (current.kind === 'videos') job = listVideos(current);
+    else if (current.kind === 'stills') job = listStills(current);
     else job = listPhotos(current);
     return job.then(function (items) {
       fill(items);

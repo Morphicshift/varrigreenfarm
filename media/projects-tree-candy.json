@@ -1,0 +1,37 @@
+[
+  {
+    "src": "photos/projects/tree-candy/greens.jpg",
+    "alt": "Fresh greens around a tree as tree candy",
+    "caption": "Greens"
+  },
+  {
+    "src": "photos/projects/tree-candy/fruit.jpg",
+    "alt": "Fruit scraps around a tree as tree candy",
+    "caption": "Fruit"
+  },
+  {
+    "src": "photos/projects/tree-candy/potatoes.jpg",
+    "alt": "Potatoes around a tree as tree candy",
+    "caption": "Potatoes"
+  },
+  {
+    "src": "photos/projects/tree-candy/onion-peels.jpg",
+    "alt": "Onion peels around a tree as tree candy",
+    "caption": "Onion peels"
+  },
+  {
+    "src": "photos/projects/tree-candy/coffee-grounds.jpg",
+    "alt": "Coffee grounds around a tree as tree candy",
+    "caption": "Coffee grounds"
+  },
+  {
+    "src": "photos/projects/tree-candy/pinecones.jpg",
+    "alt": "Pinecones around a tree as tree candy",
+    "caption": "Pinecones"
+  },
+  {
+    "src": "photos/projects/tree-candy/eggshells.jpg",
+    "alt": "Eggshells around a tree as tree candy",
+    "caption": "Eggshells"
+  }
+]

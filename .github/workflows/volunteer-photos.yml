@@ -17,6 +17,10 @@ on:
       - 'photos/workshops/thumbs/**'
       - 'media/videos/**'
       - 'media/workshops-stills.json'
+      - 'media/projects-*.json'
+      - 'media/events-stills.json'
+      - 'photos/projects/**'
+      - 'photos/events/**'
       - 'media/childrens-workshop.mp4'
       - 'media/childrens-workshop-poster.jpg'
       - 'media/sal-classroom.jpg'
@@ -48,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A photos/volunteers photos/farm photos/workshops media/videos media/workshops-stills.json media/childrens-workshop.mp4 media/childrens-workshop-poster.jpg media/sal-classroom.jpg media/kids-hug.jpg
+          git add -A photos/volunteers photos/farm photos/workshops photos/projects photos/events media/videos media/workshops-stills.json media/projects-*.json media/events-stills.json media/childrens-workshop.mp4 media/childrens-workshop-poster.jpg media/sal-classroom.jpg media/kids-hug.jpg
           if git diff --cached --quiet; then
             echo "Nothing to commit"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi

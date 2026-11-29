@@ -15,7 +15,7 @@ Video lists (media/videos/list-farm.json, list-books.json):
 - If a listed video file is gone, the entry is dropped and an orphan
   poster is removed.
 
-Workshop stills (media/workshops-stills.json):
+Stills lists (workshops, farm projects, events):
 - If a listed still file is gone, the entry is dropped.
 
 Usage: python3 scripts/process_volunteer_photos.py [--src DIR] [--keep-src]
@@ -38,7 +38,13 @@ VIDEO_LISTS = (
     os.path.join("media", "videos", "list-farm.json"),
     os.path.join("media", "videos", "list-books.json"),
 )
-STILLS_LIST = os.path.join("media", "workshops-stills.json")
+STILLS_LISTS = (
+    os.path.join("media", "workshops-stills.json"),
+    os.path.join("media", "projects-solar-rv.json"),
+    os.path.join("media", "projects-tree-candy.json"),
+    os.path.join("media", "projects-compost.json"),
+    os.path.join("media", "events-stills.json"),
+)
 
 
 def clean_name(fn):
@@ -234,7 +240,8 @@ def main():
         process_album(album, src=src, keep_src=a.keep_src)
     for rel in VIDEO_LISTS:
         process_video_list(rel)
-    process_stills(STILLS_LIST)
+    for rel in STILLS_LISTS:
+        process_stills(rel)
 
 
 if __name__ == "__main__":

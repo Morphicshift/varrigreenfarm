@@ -52,5 +52,185 @@
     "poster": "media/videos/slow-food/cooking.jpg",
     "label": "Cooking outside",
     "alt": "Cooking outside at a farm event"
+  },
+  {
+    "src": "media/videos/farm/tour-in-the-rows.mp4",
+    "poster": "media/videos/farm/tour-in-the-rows.jpg",
+    "label": "A walk in the rows",
+    "alt": "Walking a garden tour through the farm rows"
+  },
+  {
+    "src": "media/videos/farm/tour-the-beds.mp4",
+    "poster": "media/videos/farm/tour-the-beds.jpg",
+    "label": "Touring the beds",
+    "alt": "A garden tour among the farm beds"
+  },
+  {
+    "src": "media/videos/farm/tour-a-taste.mp4",
+    "poster": "media/videos/farm/tour-a-taste.jpg",
+    "label": "A taste on the tour",
+    "alt": "Tasting greens on a farm garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-talk.mp4",
+    "poster": "media/videos/farm/tour-talk.jpg",
+    "label": "Talking on the tour",
+    "alt": "Talking with visitors on a garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-a-closer-look.mp4",
+    "poster": "media/videos/farm/tour-a-closer-look.jpg",
+    "label": "A closer look",
+    "alt": "A closer look at plants on a garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-among-the-greens.mp4",
+    "poster": "media/videos/farm/tour-among-the-greens.jpg",
+    "label": "Among the greens",
+    "alt": "Visitors among the greens on a garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-the-group.mp4",
+    "poster": "media/videos/farm/tour-the-group.jpg",
+    "label": "The group",
+    "alt": "The group on a farm garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-on-the-land.mp4",
+    "poster": "media/videos/farm/tour-on-the-land.jpg",
+    "label": "On the land",
+    "alt": "Walking the land on a farm tour"
+  },
+  {
+    "src": "media/videos/farm/tour-through-the-garden.mp4",
+    "poster": "media/videos/farm/tour-through-the-garden.jpg",
+    "label": "Through the garden",
+    "alt": "Walking through the garden on a tour"
+  },
+  {
+    "src": "media/videos/farm/tour-the-path.mp4",
+    "poster": "media/videos/farm/tour-the-path.jpg",
+    "label": "On the path",
+    "alt": "On the path during a garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-holding-greens.mp4",
+    "poster": "media/videos/farm/tour-holding-greens.jpg",
+    "label": "Holding greens",
+    "alt": "Holding freshly picked greens on a tour"
+  },
+  {
+    "src": "media/videos/farm/tour-on-the-tour.mp4",
+    "poster": "media/videos/farm/tour-on-the-tour.jpg",
+    "label": "On the tour",
+    "alt": "Visitors on a farm garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-wet-rows.mp4",
+    "poster": "media/videos/farm/tour-wet-rows.jpg",
+    "label": "Wet rows",
+    "alt": "Walking the wet garden rows"
+  },
+  {
+    "src": "media/videos/farm/tour-looking-at-plants.mp4",
+    "poster": "media/videos/farm/tour-looking-at-plants.jpg",
+    "label": "Looking at the plants",
+    "alt": "Looking at plants on a garden tour"
+  },
+  {
+    "src": "media/videos/farm/tour-under-the-trees.mp4",
+    "poster": "media/videos/farm/tour-under-the-trees.jpg",
+    "label": "Under the trees",
+    "alt": "Under the trees on a farm tour"
+  },
+  {
+    "src": "media/videos/farm/tour-in-the-color.mp4",
+    "poster": "media/videos/farm/tour-in-the-color.jpg",
+    "label": "In the garden",
+    "alt": "A walk through colorful garden rows"
+  },
+  {
+    "src": "media/videos/farm/tour-sal-in-the-garden.mp4",
+    "poster": "media/videos/farm/tour-sal-in-the-garden.jpg",
+    "label": "Sal in the garden",
+    "alt": "Sal walking visitors through the garden"
+  },
+  {
+    "src": "media/videos/farm/event-chefs.mp4",
+    "poster": "media/videos/farm/event-chefs.jpg",
+    "label": "Chefs at the dinner",
+    "alt": "Chefs cooking at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-serving.mp4",
+    "poster": "media/videos/farm/event-serving.jpg",
+    "label": "Serving at the dinner",
+    "alt": "Serving food at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-tasting.mp4",
+    "poster": "media/videos/farm/event-tasting.jpg",
+    "label": "A tasting",
+    "alt": "A tasting at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-guests.mp4",
+    "poster": "media/videos/farm/event-guests.jpg",
+    "label": "Guests at the dinner",
+    "alt": "Guests at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-chef-talks.mp4",
+    "poster": "media/videos/farm/event-chef-talks.jpg",
+    "label": "A chef talks with guests",
+    "alt": "A chef talking with guests at a farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-at-the-pan.mp4",
+    "poster": "media/videos/farm/event-at-the-pan.jpg",
+    "label": "At the pan",
+    "alt": "Cooking at the pan at a farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-a-plate.mp4",
+    "poster": "media/videos/farm/event-a-plate.jpg",
+    "label": "A plate",
+    "alt": "A plate being prepared at a farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-a-guest.mp4",
+    "poster": "media/videos/farm/event-a-guest.jpg",
+    "label": "A guest",
+    "alt": "A guest at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-tent-kitchen.mp4",
+    "poster": "media/videos/farm/event-tent-kitchen.jpg",
+    "label": "The tent kitchen",
+    "alt": "The tent kitchen at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-chef-and-guest.mp4",
+    "poster": "media/videos/farm/event-chef-and-guest.jpg",
+    "label": "Chef and guest",
+    "alt": "A chef and a guest at a farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-dessert.mp4",
+    "poster": "media/videos/farm/event-dessert.jpg",
+    "label": "Dessert",
+    "alt": "Dessert at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/event-dessert-table.mp4",
+    "poster": "media/videos/farm/event-dessert-table.jpg",
+    "label": "The dessert table",
+    "alt": "The dessert table at a Slow Food farm dinner"
+  },
+  {
+    "src": "media/videos/farm/farm-in-the-brush.mp4",
+    "poster": "media/videos/farm/farm-in-the-brush.jpg",
+    "label": "In the brush",
+    "alt": "Clearing brush on the farm"
   }
 ]

@@ -1,0 +1,22 @@
+[
+  {
+    "src": "photos/projects/solar-rv/van.jpg",
+    "alt": "The solar-powered conversion van at Varri Green Farm",
+    "caption": "The solar RV"
+  },
+  {
+    "src": "photos/projects/solar-rv/panels.jpg",
+    "alt": "Solar panels on the roof of the farm RV",
+    "caption": "Panels on the roof"
+  },
+  {
+    "src": "photos/projects/solar-rv/battery-bank.jpg",
+    "alt": "The battery bank inside the solar RV",
+    "caption": "The battery bank"
+  },
+  {
+    "src": "photos/projects/solar-rv/controller.jpg",
+    "alt": "The solar charge controller on the RV",
+    "caption": "The charge controller"
+  }
+]

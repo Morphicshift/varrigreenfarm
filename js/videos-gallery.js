@@ -130,22 +130,39 @@
 })();
 
 (function () {
-  var slot = document.getElementById('workshop-stills');
-  if (!slot) return;
-  var url = slot.getAttribute('data-list') || 'media/workshops-stills.json';
-  fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
-    if (!Array.isArray(list) || !list.length) { slot.style.display = 'none'; return; }
-    slot.style.cssText = 'display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin:24px auto 40px';
-    slot.innerHTML = '';
-    list.forEach(function (it) {
-      if (!it || !it.src) return;
-      var fig = document.createElement('figure');
-      fig.style.cssText = 'flex:1 1 300px;max-width:420px;margin:0;text-align:center';
-      fig.innerHTML = '<img class="zoom" src="' + String(it.src).replace(/"/g, '') +
-        '" alt="' + String(it.alt || '').replace(/"/g, '') +
-        '" width="400" height="400" style="width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:2px solid #f5a623;border-radius:8px">' +
-        '<figcaption class="cap" style="margin-top:8px">' + String(it.caption || '').replace(/</g, '') + '</figcaption>';
-      slot.appendChild(fig);
-    });
-  }).catch(function () { /* keep any server-rendered fallback */ });
+  function fillStills(slot, url, boxed) {
+    fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      if (!Array.isArray(list) || !list.length) {
+        if (!slot.getAttribute('data-keep')) slot.style.display = 'none';
+        return;
+      }
+      if (boxed) slot.style.cssText = 'display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin:24px auto 40px';
+      slot.innerHTML = '';
+      list.forEach(function (it) {
+        if (!it || !it.src) return;
+        var fig = document.createElement('figure');
+        if (boxed) {
+          fig.style.cssText = 'flex:1 1 300px;max-width:420px;margin:0;text-align:center';
+          fig.innerHTML = '<img class="zoom" src="' + String(it.src).replace(/"/g, '') +
+            '" alt="' + String(it.alt || '').replace(/"/g, '') +
+            '" width="400" height="400" style="width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:2px solid #f5a623;border-radius:8px">' +
+            '<figcaption class="cap" style="margin-top:8px">' + String(it.caption || '').replace(/</g, '') + '</figcaption>';
+        } else {
+          fig.innerHTML = '<img class="zoom" src="' + String(it.src).replace(/"/g, '') +
+            '" alt="' + String(it.alt || '').replace(/"/g, '') +
+            '" loading="lazy" decoding="async">' +
+            '<figcaption>' + String(it.caption || '').replace(/</g, '') + '</figcaption>';
+        }
+        slot.appendChild(fig);
+      });
+      if (typeof window.vgfRefreshZoom === 'function') window.vgfRefreshZoom();
+    }).catch(function () { /* keep any server-rendered fallback */ });
+  }
+  var workshop = document.getElementById('workshop-stills');
+  if (workshop) fillStills(workshop, workshop.getAttribute('data-list') || 'media/workshops-stills.json', true);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-stills]'), function (slot) {
+    var url = slot.getAttribute('data-stills') || '';
+    if (!url) return;
+    fillStills(slot, url, false);
+  });
 })();

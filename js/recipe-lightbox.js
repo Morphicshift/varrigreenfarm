@@ -14,11 +14,18 @@
   function show(i) { cur = (i + imgs.length) % imgs.length; big.src = imgs[cur].src; big.alt = imgs[cur].alt; if (cnt) cnt.textContent = (cur + 1) + ' / ' + imgs.length; }
   function open(i) { last = imgs[i]; lb.classList.add('open'); document.body.classList.add('lb-on'); show(i); lb.querySelector('.lb-close').focus(); }
   function close() { lb.classList.remove('open'); document.body.classList.remove('lb-on'); big.removeAttribute('src'); if (last) last.focus(); }
-  imgs.forEach(function (im, i) {
+  function bind(im) {
+    if (im.getAttribute('data-vgf-zoom')) return;
+    im.setAttribute('data-vgf-zoom', '1');
     im.tabIndex = 0; im.style.cursor = 'zoom-in'; im.title = 'Click to see it bigger';
-    im.onclick = function () { open(i); };
-    im.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } };
-  });
+    im.onclick = function () { open(imgs.indexOf(im)); };
+    im.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(imgs.indexOf(im)); } };
+  }
+  imgs.forEach(bind);
+  window.vgfRefreshZoom = function () {
+    imgs = Array.prototype.slice.call(document.querySelectorAll('main.recipe .rhero, main.recipe .rgal img, img.zoom'));
+    imgs.forEach(bind);
+  };
   lb.querySelector('.lb-close').onclick = function (e) { e.stopPropagation(); close(); };
   lb.querySelector('.lb-back').onclick = function (e) { e.stopPropagation(); close(); };
   if (imgs.length > 1) {
