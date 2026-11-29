@@ -4,7 +4,7 @@
 <style>
 .shirts{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:8px auto 18px;max-width:1100px}
 .shirt{flex:1 1 420px;max-width:520px;background:rgba(0,0,0,.55);border:1px solid #f5a623;border-radius:8px;padding:16px 16px 20px;box-sizing:border-box}
-.shirt img{width:100%;height:auto;border:1px solid #f5a623;border-radius:6px;display:block;background:#0b1a0b}
+.shirt img{width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;border:1px solid #f5a623;border-radius:6px;display:block;background:#000}
 .shirt h2{margin:14px 0 4px;text-align:center;font-size:2em}
 .price{text-align:center;color:#f5c518;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;font-size:1.7em;letter-spacing:.5px;margin:0 0 8px}
 .shirt p{margin:0 0 12px}
@@ -14,6 +14,12 @@
 .pay button{color:#071c12;background:#f5c518;padding:9px 22px;border:2px solid #f5c518;border-radius:5px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;font-size:1.15em;letter-spacing:.5px;cursor:pointer;text-decoration:none;display:inline-block}
 .pay button:hover{background:#ffe36a}
 .note{text-align:center;max-width:720px;margin:0 auto 8px}
+.shirt p.desc{text-align:center;min-height:2.6em}
+.donate-wrap{text-align:center;max-width:640px;margin:8px auto 22px;padding:18px 16px 20px;background:rgba(0,0,0,.55);border:1px solid #f5a623;border-radius:8px}
+.donate-wrap h2{margin:0 0 8px;font-size:2em}
+.donate-wrap p{margin:0 0 12px}
+.donate button{color:#071c12;background:#f5c518;padding:9px 22px;border:2px solid #f5c518;border-radius:5px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;font-size:1.15em;letter-spacing:.5px;cursor:pointer}
+.donate button:hover{background:#ffe36a}
 </style></head>
 <body><header><div class="title"><a href="/">VARRI <span>GREEN</span> FARM</a></div>
 <p class="tag">GROWING IN HARMONY WITH NATURE</p><nav><a href="/">Home</a><a href="the-farm.html">The Farm</a><a href="what-we-grow.html">What We Grow</a><a href="farm-projects.html">Farm Projects</a><a href="mission.html">Mission</a><a href="recipes/index.html">Recipes</a><a href="events.html">Events &amp; Tours</a><a href="slow-food-dinner.html">Slow Food</a><a href="videos.html">Videos</a><a href="volunteers.html">Volunteers and Farm Fun</a><a href="childrens-workshops.html">Childrens Workshops</a><a href="merch.html" class="on">Merch</a><a href="contact.html">Contact</a></nav></header>
@@ -22,10 +28,10 @@
 <p class="note">Two farm shirts, $30 each. Both are Hunter Green Shaka Wear heavyweight tees (SHMHSS). Choose a size and pay with PayPal — it will ask for your shipping address.</p>
 <div class="shirts">
 <article class="shirt" id="green-man">
-<img class="zoom" src="media/merch/green-man.jpg" alt="Green Man shirt, front and back, on a Hunter Green heavyweight tee" width="1520" height="560">
+<img class="zoom" src="media/merch/green-man.jpg" alt="Green Man shirt, front and back, on a Hunter Green heavyweight tee" width="1600" height="800">
 <h2>GREEN MAN SHIRT</h2>
 <p class="price">$30</p>
-<p>Front: www.varrigreenfarm.com and Growing in Harmony with Nature. Back: the Green Man face, with Varri Green Farm arched above the tagline.</p>
+<p class="desc">Front: the website line. Back: the Green Man face.</p>
 <form class="pay" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
 <input type="hidden" name="cmd" value="_xclick">
 <input type="hidden" name="business" value="sal@varrigreenfarm.com">
@@ -49,10 +55,10 @@
 </form>
 </article>
 <article class="shirt" id="sunflower">
-<img class="zoom" src="media/merch/sunflower.jpg" alt="Sunflower shirt, front and back, with the large sunflower on the back" width="1280" height="720">
+<img class="zoom" src="media/merch/sunflower.jpg" alt="Sunflower shirt, front and back, on a Hunter Green heavyweight tee" width="1600" height="800">
 <h2>SUNFLOWER SHIRT</h2>
 <p class="price">$30</p>
-<p>Front: the Varri Green Farm chest print. Back: the large sunflower, with Growing in Harmony with Nature underneath.</p>
+<p class="desc">Front: the website line. Back: the sunflower head.</p>
 <form class="pay" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
 <input type="hidden" name="cmd" value="_xclick">
 <input type="hidden" name="business" value="sal@varrigreenfarm.com">
@@ -75,5 +81,17 @@
 <button type="submit">Buy Now — $30</button>
 </form>
 </article>
+</div>
+<div class="donate-wrap">
+<h2>SUPPORT THE FARM</h2>
+<p>If you’d like to help Varri Green Farm, you can make a donation.</p>
+<form class="donate" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+<input type="hidden" name="cmd" value="_donations">
+<input type="hidden" name="business" value="sal@varrigreenfarm.com">
+<input type="hidden" name="item_name" value="Support Varri Green Farm">
+<input type="hidden" name="currency_code" value="USD">
+<input type="hidden" name="no_shipping" value="1">
+<button type="submit">Donate</button>
+</form>
 </div>
 <p class="back"><a href="/" class="btn-back">Home</a></p></main><footer><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><a href="https://www.google.com/maps/dir/?api=1&amp;destination=12847+Hwy+441+SE%2C+Okeechobee%2C+FL+34974" target="_blank" rel="noopener">12847 Hwy 441 SE, Okeechobee, FL 34974</a></span><span class="fsep"></span><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><a href="tel:+17723338687">772-333-8687</a></span></footer><script src="js/recipe-lightbox.js?v=4"></script><script src="js/visits.js?v=6"></script></body></html>
