@@ -19,3 +19,27 @@
     .then(function(r){return r.json();}).then(function(rows){ if(!Array.isArray(rows)) return; var u={}; rows.forEach(function(r){ if(r.ip) u[r.ip]=1; }); el.textContent=Object.keys(u).length.toLocaleString('en-US'); }).catch(function(){});
   }
 })();
+
+(function(){
+  var drops=document.querySelectorAll('.nav-drop');
+  if(!drops.length) return;
+  function isTouch(){ return window.matchMedia('(hover: none), (pointer: coarse)').matches; }
+  document.addEventListener('click', function(e){
+    drops.forEach(function(d){
+      if(d.contains(e.target)){
+        if(isTouch()){
+          var top=d.querySelector(':scope > a');
+          if(top && (e.target===top || top.contains(e.target))){
+            if(!d.classList.contains('open')){
+              e.preventDefault();
+              drops.forEach(function(x){ if(x!==d) x.classList.remove('open'); });
+              d.classList.add('open');
+            }
+          }
+        }
+      } else {
+        d.classList.remove('open');
+      }
+    });
+  });
+})();
