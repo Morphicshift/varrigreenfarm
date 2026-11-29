@@ -114,8 +114,9 @@ main.wide>p,main.wide>h2,main.wide>h1{max-width:900px}
 
 /* Under-construction notice: home page only */
 .under-construction{color:#f5a623;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;margin:-8px 0 8px;font-size:clamp(.72em,1.5vw,1.05em);letter-spacing:.06em}
-/* Events & Tours dropdown */
-.nav-drop{position:relative;display:inline-block}
+/* Events & Tours dropdown — wrapper is a flex item like the other nav buttons */
+.nav-drop{position:relative;display:flex;align-items:center}
+.nav-drop>a{display:flex;align-items:center}
 .nav-sub{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);flex-direction:column;gap:6px;padding-top:6px;z-index:30;min-width:max-content}
 .nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub,.nav-drop.open .nav-sub{display:flex}
 .nav-sub a{background:#071c12;white-space:nowrap;display:block;text-align:center}
