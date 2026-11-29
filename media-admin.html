@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site Photos and Videos - Admin - Varri Green Farm</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=23">
+<style>
+.adm{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:20px 0}
+.adm div{position:relative;border:1px solid #f5a623;border-radius:4px;overflow:hidden;aspect-ratio:1;background:rgba(0,0,0,.55)}
+.adm img{width:100%;height:100%;object-fit:cover}
+.adm a.x{position:absolute;top:4px;right:4px;width:34px;height:34px;border-radius:50%;background:#d00;color:#fff;text-decoration:none;font-size:20px;line-height:34px;border:2px solid #fff;box-shadow:0 1px 4px #000;text-align:center}
+.adm a.x:hover{background:#f00;transform:scale(1.1)}
+.adm .cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:4px 6px;background:rgba(0,0,0,.7);color:#ffd700;font-size:.8em;line-height:1.2}
+.addbtn{display:inline-block;background:#33cc33;color:#0b1a0b;padding:12px 22px;border-radius:6px;text-decoration:none;font-size:1.2em;margin:8px}
+.help{background:rgba(0,0,0,.6);border:1px solid #f5a623;border-radius:6px;padding:10px 16px;text-align:left;max-width:720px;margin:0 auto 24px}
+.help li{list-style:decimal;margin-left:20px;font-size:1em}
+section.album{max-width:1100px;margin:0 auto 40px;padding:0 12px}
+section.album h2{margin:16px 0 8px}
+</style></head>
+<body><header><h1 class="title"><a href="index.html">VARRI <span>GREEN</span> FARM</a></h1>
+<p class="tag">SITE PHOTOS AND VIDEOS &mdash; ADMIN (private page)</p></header>
+<main class="wide">
+<div class="help"><p><b>How to use</b> (sign in to GitHub first):</p><ul>
+<li><b>Add photos:</b> click <i>Add photos</i> under that gallery, drag photos in, then click the green <i>Commit changes</i> button.</li>
+<li><b>Delete:</b> click the red <b>X</b> on a photo or video, then click <i>Commit changes</i> on the GitHub page.</li>
+<li>Wait 2&ndash;3 minutes, then refresh. The website resizes photos and updates the public pages by itself.</li>
+<li>This works the same way as the <a href="volunteers-admin.html" style="color:#ffd700">Volunteer photos admin</a> page.</li></ul></div>
+
+<section class="album" data-kind="photos" data-base="photos/farm/" data-label="The Farm photos" data-add="1"></section>
+<section class="album" data-kind="videos" data-list="media/videos/list-farm.json" data-label="The Farm videos"></section>
+<section class="album" data-kind="stills" data-list="media/workshops-stills.json" data-label="Children's Workshops page photos"></section>
+<section class="album" data-kind="photos" data-base="photos/workshops/" data-label="Children's Workshops gallery" data-add="1"></section>
+<section class="album" data-kind="videos" data-list="media/videos/list-books.json" data-label="Banned Book Readings"></section>
+
+<p><a href="the-farm.html">The Farm</a> &middot; <a href="childrens-workshops.html">Children's Workshops</a> &middot; <a href="videos.html">Banned Book Readings</a> &middot; <a href="volunteers-admin.html">Volunteer photos admin</a></p>
+<p class="back"><a href="index.html" class="btn-back">Home</a></p>
+</main>
+<script>
+var REPO = 'https://github.com/Morphicshift/varrigreenfarm', BRANCH = 'main';
+function fillPhotos(section, base, label, canAdd) {
+  var h = document.createElement('h2');
+  h.textContent = label.toUpperCase();
+  section.appendChild(h);
+  if (canAdd) {
+    var a = document.createElement('a');
+    a.className = 'addbtn';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.href = REPO + '/upload/' + BRANCH + '/' + base + 'upload';
+    a.innerHTML = '&#10133; Add photos';
+    section.appendChild(a);
+  }
+  var n = document.createElement('p');
+  section.appendChild(n);
+  var g = document.createElement('div');
+  g.className = 'adm';
+  section.appendChild(g);
+  fetch(base + 'list.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
+    n.textContent = list.length + ' on the site';
+    var frag = document.createDocumentFragment();
+    list.forEach(function (f) {
+      var d = document.createElement('div');
+      d.innerHTML = '<img src="' + base + 'thumbs/' + f + '" alt="" loading="lazy">' +
+        '<a class="x" target="_blank" rel="noopener" title="Delete this photo" href="' + REPO + '/delete/' + BRANCH + '/' + base + 'large/' + encodeURIComponent(f) + '">&#10005;</a>';
+      frag.appendChild(d);
+    });
+    g.appendChild(frag);
+  }).catch(function () { n.textContent = 'Could not load this gallery.'; });
+}
+function fillList(section, listUrl, label, kind) {
+  var h = document.createElement('h2');
+  h.textContent = label.toUpperCase();
+  section.appendChild(h);
+  var n = document.createElement('p');
+  section.appendChild(n);
+  var g = document.createElement('div');
+  g.className = 'adm';
+  section.appendChild(g);
+  fetch(listUrl + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
+    n.textContent = list.length + ' on the site';
+    var frag = document.createDocumentFragment();
+    list.forEach(function (it) {
+      var src = it.src || '';
+      var poster = it.poster || it.src || '';
+      var cap = it.label || it.caption || src;
+      if (!src) return;
+      var d = document.createElement('div');
+      d.innerHTML = '<img src="' + poster.replace(/"/g, '') + '" alt="" loading="lazy">' +
+        '<span class="cap"></span>' +
+        '<a class="x" target="_blank" rel="noopener" title="Delete this" href="' + REPO + '/delete/' + BRANCH + '/' + src.split('/').map(encodeURIComponent).join('/') + '">&#10005;</a>';
+      d.querySelector('.cap').textContent = cap;
+      frag.appendChild(d);
+    });
+    g.appendChild(frag);
+  }).catch(function () { n.textContent = 'Could not load this list.'; });
+}
+document.querySelectorAll('section.album').forEach(function (section) {
+  var kind = section.getAttribute('data-kind');
+  var label = section.getAttribute('data-label') || '';
+  if (kind === 'photos') fillPhotos(section, section.getAttribute('data-base'), label, section.getAttribute('data-add') === '1');
+  else fillList(section, section.getAttribute('data-list'), label, kind);
+});
+</script>
+<script src="js/visits.js?v=7"></script></body></html>

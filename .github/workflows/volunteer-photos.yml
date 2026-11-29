@@ -1,4 +1,4 @@
-name: Volunteer photos
+name: Site photos and videos
 
 # Runs when Sal uploads photos to photos/volunteers/upload/ or deletes a
 # photo from photos/volunteers/large/ (or thumbs/) on GitHub.
@@ -9,6 +9,18 @@ on:
       - 'photos/volunteers/upload/**'
       - 'photos/volunteers/large/**'
       - 'photos/volunteers/thumbs/**'
+      - 'photos/farm/upload/**'
+      - 'photos/farm/large/**'
+      - 'photos/farm/thumbs/**'
+      - 'photos/workshops/upload/**'
+      - 'photos/workshops/large/**'
+      - 'photos/workshops/thumbs/**'
+      - 'media/videos/**'
+      - 'media/workshops-stills.json'
+      - 'media/childrens-workshop.mp4'
+      - 'media/childrens-workshop-poster.jpg'
+      - 'media/sal-classroom.jpg'
+      - 'media/kids-hug.jpg'
   workflow_dispatch:
 
 permissions:
@@ -29,18 +41,18 @@ jobs:
           python-version: '3.12'
       - name: Install Pillow
         run: pip install --quiet Pillow pillow-heif
-      - name: Resize uploads, strip EXIF, clean orphans, rebuild list.json
+      - name: Resize uploads, strip EXIF, clean orphans, rebuild lists
         run: python3 scripts/process_volunteer_photos.py
       - name: Commit and push
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A photos/volunteers
+          git add -A photos/volunteers photos/farm photos/workshops media/videos media/workshops-stills.json media/childrens-workshop.mp4 media/childrens-workshop-poster.jpg media/sal-classroom.jpg media/kids-hug.jpg
           if git diff --cached --quiet; then
             echo "Nothing to commit"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git commit -m "Volunteer photos: update gallery [bot]"
+          git commit -m "Site media: update galleries [bot]"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && break
             sleep 5

@@ -1,0 +1,56 @@
+[
+  {
+    "src": "media/videos/slow-food/lettuce.mp4",
+    "poster": "media/videos/slow-food/lettuce.jpg",
+    "label": "Lettuce",
+    "alt": "Close-up of lettuce growing on the farm"
+  },
+  {
+    "src": "media/videos/slow-food/chard.mp4",
+    "poster": "media/videos/slow-food/chard.jpg",
+    "label": "Chard",
+    "alt": "Chard growing in the farm soil"
+  },
+  {
+    "src": "media/videos/slow-food/harvest.mp4",
+    "poster": "media/videos/slow-food/harvest.jpg",
+    "label": "The harvest",
+    "alt": "Freshly harvested vegetables from the farm"
+  },
+  {
+    "src": "media/videos/slow-food/produce.mp4",
+    "poster": "media/videos/slow-food/produce.jpg",
+    "label": "The produce table",
+    "alt": "Farm produce being passed at a table"
+  },
+  {
+    "src": "media/videos/farm/leaf.mp4",
+    "poster": "media/videos/farm/leaf.jpg",
+    "label": "On a leaf",
+    "alt": "A close look at a leaf on the farm"
+  },
+  {
+    "src": "media/videos/farm/turtle.mp4",
+    "poster": "media/videos/farm/turtle.jpg",
+    "label": "Turtle",
+    "alt": "A turtle on the farm"
+  },
+  {
+    "src": "media/videos/slow-food/band.mp4",
+    "poster": "media/videos/slow-food/band.jpg",
+    "label": "The band",
+    "alt": "The band playing at a farm event"
+  },
+  {
+    "src": "media/videos/slow-food/stove.mp4",
+    "poster": "media/videos/slow-food/stove.jpg",
+    "label": "At the stove",
+    "alt": "Cooking at the stove at a farm event"
+  },
+  {
+    "src": "media/videos/slow-food/cooking.mp4",
+    "poster": "media/videos/slow-food/cooking.jpg",
+    "label": "Cooking outside",
+    "alt": "Cooking outside at a farm event"
+  }
+]
