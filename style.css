@@ -120,3 +120,5 @@ main.wide>p,main.wide>h2,main.wide>h1{max-width:900px}
 .nav-sub{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);flex-direction:column;gap:6px;padding-top:6px;z-index:30;min-width:max-content}
 .nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub,.nav-drop.open .nav-sub{display:flex}
 .nav-sub a{background:#071c12;white-space:nowrap;display:block;text-align:center}
+/* Past Events heading inside the Events & Tours dropdown */
+.nav-sub-label{display:block;box-sizing:border-box;margin:0;padding:4px 11px 0;border:none;color:#f5c518;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;font-size:.8em;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;text-align:center;white-space:nowrap;opacity:.9}
