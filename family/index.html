@@ -119,16 +119,12 @@ body.lb-on{overflow:hidden}
   function render(manifest){
     gallery.innerHTML = '';
     allPhotos = [];
-    manifest.albums.forEach(album => {
-      const sec = document.createElement('section');
-      sec.className = 'album';
-      const h = document.createElement('h2');
-      h.textContent = album.name;
-      const grid = document.createElement('div');
-      grid.className = 'grid';
-      album.photos.forEach(photo => {
-        const idx = allPhotos.length;
-        allPhotos.push(photo);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    (manifest.albums || []).forEach(album => {
+      (album.photos || []).forEach(photo => allPhotos.push(photo));
+    });
+    allPhotos.forEach((photo, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.idx = String(idx);
@@ -138,11 +134,8 @@ body.lb-on{overflow:hidden}
         btn.appendChild(ph);
         btn.addEventListener('click', () => openLb(idx));
         grid.appendChild(btn);
-      });
-      sec.appendChild(h);
-      sec.appendChild(grid);
-      gallery.appendChild(sec);
     });
+    gallery.appendChild(grid);
     gate.style.display = 'none';
     gallery.style.display = 'block';
     const io = new IntersectionObserver(entries => {
