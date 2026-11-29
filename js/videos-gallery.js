@@ -150,7 +150,7 @@
         } else {
           fig.innerHTML = '<img class="zoom" src="' + String(it.src).replace(/"/g, '') +
             '" alt="' + String(it.alt || '').replace(/"/g, '') +
-            '" loading="lazy" decoding="async">' +
+            '" loading="eager" decoding="async">' +
             '<figcaption>' + String(it.caption || '').replace(/</g, '') + '</figcaption>';
         }
         slot.appendChild(fig);
