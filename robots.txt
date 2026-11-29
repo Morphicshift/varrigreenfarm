@@ -2,6 +2,5 @@ User-agent: *
 Disallow: /visitors.html
 Disallow: /family/
 Disallow: /merch.html
-Disallow: /music/sounds-from-the-farm/
 
 Sitemap: https://www.varrigreenfarm.com/sitemap.xml
