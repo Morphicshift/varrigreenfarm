@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sounds From The Farm | Varri Green Farm</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=23">
+<style>
+main.sftf{max-width:1100px;text-align:center}
+main.sftf h1{color:#f5a623;margin:8px 0 6px;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:1px}
+main.sftf .sub{color:#33cc33;margin:0 0 18px;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+main.sftf h2{color:#f5a623;margin:40px 0 12px;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.5px}
+main.sftf h3{color:#33cc33;margin:18px 0 8px;font-size:1.15em}
+main.sftf .lead,main.sftf .notes{max-width:720px;margin:0 auto 16px;text-align:left}
+main.sftf .notes{background:rgba(0,0,0,.55);border:1px solid #f5a623;border-radius:6px;padding:14px 18px}
+main.sftf .notes ol,main.sftf .notes ul{padding-left:1.2em;list-style:decimal;text-align:left}
+main.sftf .notes ul{list-style:disc}
+main.sftf .notes li{margin:6px 0;font-size:1.05em}
+main.sftf table.tracks{width:min(100%,720px);margin:12px auto 8px;border-collapse:collapse}
+main.sftf table.tracks th,main.sftf table.tracks td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(245,166,35,.45)}
+main.sftf table.tracks th{color:#f5a623;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.5px}
+main.sftf table.tracks td.num{color:#33cc33;width:2.4em}
+main.sftf table.tracks td.time,main.sftf table.tracks tfoot td{color:#ffd700;text-align:right;white-space:nowrap}
+main.sftf table.tracks tfoot td{border-bottom:none;color:#f5a623;font-weight:700}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:16px auto 8px}
+.pick figure{margin:0;max-width:420px;background:rgba(0,0,0,.55);border:2px solid #f5a623;border-radius:6px;overflow:hidden}
+.pick img{width:100%;height:auto;margin:0;display:block}
+.pick figcaption{padding:10px 12px;font-size:.95em;line-height:1.35}
+.pick .mark{display:block;color:#33cc33;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px auto}
+.grid a{box-sizing:border-box;display:block;width:calc((100% - 48px) / 5);flex:0 0 calc((100% - 48px) / 5);background:rgba(0,0,0,.55);border:1px solid #f5a623;border-radius:6px;overflow:hidden;text-decoration:none;color:#ffd700}
+.grid a.sel{border:2px solid #33cc33;box-shadow:0 0 0 1px #33cc33}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;margin:0;display:block}
+.grid.sheet a,.grid.wide a{width:100%;flex-basis:100%;max-width:900px}
+.grid.sheet img,.grid.wide img{aspect-ratio:auto;height:auto}
+.grid span{display:block;padding:8px 8px 10px;font-size:.85em;line-height:1.3}
+.photos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px auto}
+.photos a{box-sizing:border-box;width:calc((100% - 24px) / 3);flex:0 0 calc((100% - 24px) / 3);border:1px solid #f5a623;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.55)}
+.photos img{width:100%;height:auto;margin:0;display:block}
+.track-block{max-width:900px;margin:18px auto;background:rgba(0,0,0,.55);border:1px solid #f5a623;border-radius:6px;padding:14px 16px 18px;text-align:left}
+.track-block h3{margin-top:0}
+.players{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px}
+.players label{flex:1 1 240px;color:#ffd700;font-size:.95em}
+.players audio,.listen audio{width:100%;margin:6px 0 0;display:block}
+.spec{display:flex;flex-wrap:wrap;gap:8px}
+.spec figure{margin:0;flex:1 1 280px}
+.spec img{width:100%;height:auto;margin:0;border:1px solid rgba(245,166,35,.45);border-radius:4px}
+.spec figcaption{font-size:.8em;padding:4px 0;color:#ffd700}
+.listen li{list-style:none;margin:0 0 14px;background:rgba(0,0,0,.55);border:1px solid #f5a623;border-radius:6px;padding:12px 14px;text-align:left}
+.listen .t{color:#33cc33;font-family:"Barlow Condensed",Arial Narrow,sans-serif;margin-right:8px}
+.dl{display:inline-block;margin:10px 8px 0;padding:8px 14px;border:2px solid #f5c518;border-radius:5px;color:#f5c518;text-decoration:none;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;letter-spacing:.5px}
+.dl:hover{background:#f5c518;color:#071c12}
+.quiet{font-size:.9em;color:#ffd700;opacity:.9;max-width:720px;margin:8px auto 0}
+@media (max-width:980px){.grid a{width:calc((100% - 36px) / 4);flex-basis:calc((100% - 36px) / 4)}.photos a{width:calc((100% - 12px) / 2);flex-basis:calc((100% - 12px) / 2)}}
+@media (max-width:640px){.grid a{width:calc((100% - 12px) / 2);flex-basis:calc((100% - 12px) / 2)}.photos a{width:100%;flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="title"><a href="/">VARRI <span>GREEN</span> FARM</a></div>
+<p class="tag">GROWING IN HARMONY WITH NATURE</p>
+<nav><a href="/">Home</a><a href="../../the-farm.html">The Farm</a><a href="../../what-we-grow.html">What We Grow</a><a href="../../farm-projects.html">Farm Projects</a><a href="../../mission.html">Mission</a><a href="../../recipes/index.html">Recipes</a><span class="nav-drop"><a href="../../events.html">Events &amp; Tours</a><span class="nav-sub"><span class="nav-sub-label">Past Events</span><a href="../../slow-food-dinner.html">Slow Food</a><a href="../../childrens-workshops.html">Childrens Workshops</a><a href="../../videos.html">Banned Book Readings</a></span></span><a href="../../volunteers.html">Volunteers and Farm Fun</a><a href="../../contact.html">Contact</a></nav></header>
+<main class="wide sftf">
+<h1>SOUNDS FROM THE FARM</h1>
+<p class="sub">A 2006 field recording &middot; seven programs &middot; 44:58</p>
+<p class="lead">Nature recordings made at Varri Green Farm in Okeechobee, Florida, in 2006. The album was remastered in 2026 from the original 16-bit / 44.1 kHz masters. This page is a private working copy: it is not linked from the public menu, and search engines are asked not to index it.</p>
+
+<h2>Selected cover and insert</h2>
+<p class="quiet">Cover option 5 (frog field-recording label) with song-list style 05 (gold badge / plaque). The print-ready insert is a single letter-size sheet, folded in half, song list on the left and cover on the right.</p>
+<div class="pick">
+<figure>
+<a href="covers/v2-05.jpg"><img src="covers/v2-05.jpg" alt="Selected cover: Sounds From The Farm, option 5, frog field-recording label"></a>
+<figcaption><span class="mark">Selected cover</span>05 &middot; Frog &middot; field-recording label</figcaption>
+</figure>
+<figure>
+<a href="inserts/back-05.jpg"><img src="inserts/back-05.jpg" alt="Selected song-list panel, gold badge plaque"></a>
+<figcaption><span class="mark">Selected song list</span>05 &middot; Frog &middot; gold badge / plaque</figcaption>
+</figure>
+</div>
+<p><a class="dl" href="inserts/final.pdf">Print-ready insert (PDF)</a> <a class="dl" href="inserts/final.jpg">Insert flat (JPG)</a></p>
+<p><a href="inserts/final.jpg"><img src="inserts/final-preview.jpg" alt="Print-ready folded insert: song list on the left, cover on the right" style="max-width:min(100%,900px);border:1px solid #f5a623;border-radius:6px"></a></p>
+
+<h2>Track list</h2>
+<table class="tracks">
+<thead><tr><th>No.</th><th>Program</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Mockery</td><td class="time">6:31</td></tr>
+<tr><td class="num">2</td><td>The Storm</td><td class="time">2:01</td></tr>
+<tr><td class="num">3</td><td>Green Frog Chorus</td><td class="time">13:07</td></tr>
+<tr><td class="num">4</td><td>Drops From The Sky</td><td class="time">6:11</td></tr>
+<tr><td class="num">5</td><td>The Return Of The Cicadas</td><td class="time">5:49</td></tr>
+<tr><td class="num">6</td><td>Chimes In The Storm</td><td class="time">5:56</td></tr>
+<tr><td class="num">7</td><td>The Last One Awake</td><td class="time">5:22</td></tr>
+</tbody>
+<tfoot><tr><td></td><td>Total</td><td>44:58</td></tr></tfoot>
+</table>
+
+<h2>Listen (320k MP3)</h2>
+<p class="quiet">Remastered 2026, 320 kbps MP3. The 24-bit WAV masters are not on this site; they stay on the PC with the CD-burn folder.</p>
+<ul class="listen">
+<li><span class="t">1</span> Mockery &middot; 6:31<br><audio controls preload="none" src="audio/01-mockery.mp3"></audio></li>
+<li><span class="t">2</span> The Storm &middot; 2:01<br><audio controls preload="none" src="audio/02-the-storm.mp3"></audio></li>
+<li><span class="t">3</span> Green Frog Chorus &middot; 13:07<br><audio controls preload="none" src="audio/03-green-frog-chorus.mp3"></audio></li>
+<li><span class="t">4</span> Drops From The Sky &middot; 6:11<br><audio controls preload="none" src="audio/04-drops-from-the-sky.mp3"></audio></li>
+<li><span class="t">5</span> The Return Of The Cicadas &middot; 5:49<br><audio controls preload="none" src="audio/05-the-return-of-the-cicadas.mp3"></audio></li>
+<li><span class="t">6</span> Chimes In The Storm &middot; 5:56<br><audio controls preload="none" src="audio/06-chimes-in-the-storm.mp3"></audio></li>
+<li><span class="t">7</span> The Last One Awake &middot; 5:22<br><audio controls preload="none" src="audio/07-the-last-one-awake.mp3"></audio></li>
+</ul>
+
+<h2>Cover options</h2>
+<h3>Version 2</h3>
+<p class="quiet">Option 5 is the selected cover.</p>
+<div class="grid sheet"><a href="covers/v2-sheet.jpg"><img src="covers/thumbs/v2-sheet.jpg" alt="Version 2 cover options contact sheet"></a></div>
+<div class="grid">
+<a href="covers/v2-01.jpg"><img src="covers/thumbs/v2-01.jpg" alt="Cover 01"><span>01 &middot; Frog &middot; orange rim light</span></a>
+<a href="covers/v2-02.jpg"><img src="covers/thumbs/v2-02.jpg" alt="Cover 02"><span>02 &middot; Frog &middot; fern border</span></a>
+<a href="covers/v2-03.jpg"><img src="covers/thumbs/v2-03.jpg" alt="Cover 03"><span>03 &middot; Frog &middot; park poster</span></a>
+<a href="covers/v2-04.jpg"><img src="covers/thumbs/v2-04.jpg" alt="Cover 04"><span>04 &middot; Frog &middot; conservation badge</span></a>
+<a class="sel" href="covers/v2-05.jpg"><img src="covers/thumbs/v2-05.jpg" alt="Cover 05 selected"><span>05 &middot; Frog &middot; field-recording label &middot; selected</span></a>
+<a href="covers/v2-06.jpg"><img src="covers/thumbs/v2-06.jpg" alt="Cover 06"><span>06 &middot; Frog &middot; night chorus</span></a>
+<a href="covers/v2-07.jpg"><img src="covers/thumbs/v2-07.jpg" alt="Cover 07"><span>07 &middot; Frog &middot; Florida wetlands</span></a>
+<a href="covers/v2-08.jpg"><img src="covers/thumbs/v2-08.jpg" alt="Cover 08"><span>08 &middot; Frog &middot; sunrise wash</span></a>
+<a href="covers/v2-09.jpg"><img src="covers/thumbs/v2-09.jpg" alt="Cover 09"><span>09 &middot; Frog &middot; field notes plate</span></a>
+<a href="covers/v2-10.jpg"><img src="covers/thumbs/v2-10.jpg" alt="Cover 10"><span>10 &middot; Green Man &middot; gold title</span></a>
+<a href="covers/v2-11.jpg"><img src="covers/thumbs/v2-11.jpg" alt="Cover 11"><span>11 &middot; Green Man &middot; park poster</span></a>
+<a href="covers/v2-12.jpg"><img src="covers/thumbs/v2-12.jpg" alt="Cover 12"><span>12 &middot; Green Man &middot; conservation badge</span></a>
+<a href="covers/v2-13.jpg"><img src="covers/thumbs/v2-13.jpg" alt="Cover 13"><span>13 &middot; Sunflower &middot; farm green</span></a>
+<a href="covers/v2-14.jpg"><img src="covers/thumbs/v2-14.jpg" alt="Cover 14"><span>14 &middot; Sunflower &middot; park poster</span></a>
+<a href="covers/v2-15.jpg"><img src="covers/thumbs/v2-15.jpg" alt="Cover 15"><span>15 &middot; Sunflower &middot; conservation badge</span></a>
+</div>
+<h3>Version 1</h3>
+<div class="grid sheet"><a href="covers/v1-sheet.jpg"><img src="covers/thumbs/v1-sheet.jpg" alt="Version 1 cover options contact sheet"></a></div>
+<div class="grid">
+<a href="covers/v1-A.jpg"><img src="covers/thumbs/v1-A.jpg" alt="Cover option A"><span>A</span></a>
+<a href="covers/v1-B.jpg"><img src="covers/thumbs/v1-B.jpg" alt="Cover option B"><span>B</span></a>
+<a href="covers/v1-C.jpg"><img src="covers/thumbs/v1-C.jpg" alt="Cover option C"><span>C</span></a>
+<a href="covers/v1-D.jpg"><img src="covers/thumbs/v1-D.jpg" alt="Cover option D"><span>D</span></a>
+</div>
+
+<h2>Song-list insert options</h2>
+<p class="quiet">Six list styles, each in a frog version and a sunflower version. Style 05 (frog, gold badge / plaque) is the selected back page. The contact sheet shows each style as a foldable insert (song list | cover).</p>
+<div class="grid sheet"><a href="inserts/back-sheet.jpg"><img src="inserts/thumbs/back-sheet.jpg" alt="Song-list insert options contact sheet"></a></div>
+<div class="grid">
+<a href="inserts/back-01.jpg"><img src="inserts/thumbs/back-01.jpg" alt="Insert 01"><span>01 &middot; Frog &middot; numbered column</span></a>
+<a href="inserts/back-02.jpg"><img src="inserts/thumbs/back-02.jpg" alt="Insert 02"><span>02 &middot; Sunflower &middot; numbered column</span></a>
+<a href="inserts/back-03.jpg"><img src="inserts/thumbs/back-03.jpg" alt="Insert 03"><span>03 &middot; Frog &middot; dotted leaders</span></a>
+<a href="inserts/back-04.jpg"><img src="inserts/thumbs/back-04.jpg" alt="Insert 04"><span>04 &middot; Sunflower &middot; dotted leaders</span></a>
+<a class="sel" href="inserts/back-05.jpg"><img src="inserts/thumbs/back-05.jpg" alt="Insert 05 selected"><span>05 &middot; Frog &middot; gold badge / plaque &middot; selected</span></a>
+<a href="inserts/back-06.jpg"><img src="inserts/thumbs/back-06.jpg" alt="Insert 06"><span>06 &middot; Sunflower &middot; badge / plaque</span></a>
+<a href="inserts/back-07.jpg"><img src="inserts/thumbs/back-07.jpg" alt="Insert 07"><span>07 &middot; Frog &middot; field-notes card</span></a>
+<a href="inserts/back-08.jpg"><img src="inserts/thumbs/back-08.jpg" alt="Insert 08"><span>08 &middot; Sunflower &middot; field-notes card</span></a>
+<a href="inserts/back-09.jpg"><img src="inserts/thumbs/back-09.jpg" alt="Insert 09"><span>09 &middot; Frog &middot; waveform dividers</span></a>
+<a href="inserts/back-10.jpg"><img src="inserts/thumbs/back-10.jpg" alt="Insert 10"><span>10 &middot; Sunflower &middot; waveform dividers</span></a>
+<a href="inserts/back-11.jpg"><img src="inserts/thumbs/back-11.jpg" alt="Insert 11"><span>11 &middot; Frog &middot; vine-wrapped list</span></a>
+<a href="inserts/back-12.jpg"><img src="inserts/thumbs/back-12.jpg" alt="Insert 12"><span>12 &middot; Sunflower &middot; vine-wrapped list</span></a>
+</div>
+
+<h2>2006 original disc and insert</h2>
+<p class="quiet">Photos of the original 2006 CD and the printed insert.</p>
+<div class="photos">
+<a href="photos/2006-photo-1.jpg"><img src="photos/2006-photo-1.jpg" alt="2006 original Sounds From The Farm disc and insert, photo 1"></a>
+<a href="photos/2006-photo-2.jpg"><img src="photos/2006-photo-2.jpg" alt="2006 original Sounds From The Farm cover, photo 2"></a>
+<a href="photos/2006-photo-3.jpg"><img src="photos/2006-photo-3.jpg" alt="2006 original Sounds From The Farm disc and insert, photo 3"></a>
+</div>
+
+<h2>Remaster A/B samples and spectrograms</h2>
+<p class="quiet">Each pair is a short before-and-after clip from the same passage, with a 30-second spectrogram of that window. Before is the 2006 master; after is the 2026 remaster.</p>
+
+<div class="track-block">
+<h3>1. Mockery</h3>
+<div class="players">
+<label>Before<audio controls preload="none" src="ab/01-before.mp3"></audio></label>
+<label>After<audio controls preload="none" src="ab/01-after.mp3"></audio></label>
+</div>
+<div class="spec">
+<figure><a href="spectrograms/01-before-30s.jpg"><img src="spectrograms/01-before-30s.jpg" alt="Mockery spectrogram, before remaster"></a><figcaption>Before</figcaption></figure>
+<figure><a href="spectrograms/01-after-30s.jpg"><img src="spectrograms/01-after-30s.jpg" alt="Mockery spectrogram, after remaster"></a><figcaption>After</figcaption></figure>
+</div>
+</div>
+
+<div class="track-block">
+<h3>2. The Storm</h3>
+<div class="players">
+<label>Before<audio controls preload="none" src="ab/02-before.mp3"></audio></label>
+<label>After<audio controls preload="none" src="ab/02-after.mp3"></audio></label>
+</div>
+<div class="spec">
+<figure><a href="spectrograms/02-before-30s.jpg"><img src="spectrograms/02-before-30s.jpg" alt="The Storm spectrogram, before remaster"></a><figcaption>Before</figcaption></figure>
+<figure><a href="spectrograms/02-after-30s.jpg"><img src="spectrograms/02-after-30s.jpg" alt="The Storm spectrogram, after remaster"></a><figcaption>After</figcaption></figure>
+</div>
+</div>
+
+<div class="track-block">
+<h3>3. Green Frog Chorus</h3>
+<div class="players">
+<label>Before<audio controls preload="none" src="ab/03-before.mp3"></audio></label>
+<label>After<audio controls preload="none" src="ab/03-after.mp3"></audio></label>
+</div>
+<div class="spec">
+<figure><a href="spectrograms/03-before-30s.jpg"><img src="spectrograms/03-before-30s.jpg" alt="Green Frog Chorus spectrogram, before remaster"></a><figcaption>Before</figcaption></figure>
+<figure><a href="spectrograms/03-after-30s.jpg"><img src="spectrograms/03-after-30s.jpg" alt="Green Frog Chorus spectrogram, after remaster"></a><figcaption>After</figcaption></figure>
+</div>
+</div>
+
+<div class="track-block">
+<h3>4. Drops From The Sky</h3>
+<div class="players">
+<label>Before<audio controls preload="none" src="ab/04-before.mp3"></audio></label>
+<label>After<audio controls preload="none" src="ab/04-after.mp3"></audio></label>
+</div>
+<div class="spec">
+<figure><a href="spectrograms/04-before-30s.jpg"><img src="spectrograms/04-before-30s.jpg" alt="Drops From The Sky spectrogram, before remaster"></a><figcaption>Before</figcaption></figure>
+<figure><a href="spectrograms/04-after-30s.jpg"><img src="spectrograms/04-after-30s.jpg" alt="Drops From The Sky spectrogram, after remaster"></a><figcaption>After</figcaption></figure>
+</div>
+</div>
+
+<div class="track-block">
+<h3>5. The Return Of The Cicadas</h3>
+<div class="players">
+<label>Before<audio controls preload="none" src="ab/05-before.mp3"></audio></label>
+<label>After<audio controls preload="none" src="ab/05-after.mp3"></audio></label>
+</div>
+<div class="spec">
+<figure><a href="spectrograms/05-before-30s.jpg"><img src="spectrograms/05-before-30s.jpg" alt="The Return Of The Cicadas spectrogram, before remaster"></a><figcaption>Before</figcaption></figure>
+<figure><a href="spectrograms/05-after-30s.jpg"><img src="spectrograms/05-after-30s.jpg" alt="The Return Of The Cicadas spectrogram, after remaster"></a><figcaption>After</figcaption></figure>
+</div>
+</div>
+
+<div class="track-block">
+<h3>6. Chimes In The Storm</h3>
+<div class="players">
+<label>Before<audio controls preload="none" src="ab/06-before.mp3"></audio></label>
+<label>After<audio controls preload="none" src="ab/06-after.mp3"></audio></label>
+</div>
+<div class="spec">
+<figure><a href="spectrograms/06-before-30s.jpg"><img src="spectrograms/06-before-30s.jpg" alt="Chimes In The Storm spectrogram, before remaster"></a><figcaption>Before</figcaption></figure>
+<figure><a href="spectrograms/06-after-30s.jpg"><img src="spectrograms/06-after-30s.jpg" alt="Chimes In The Storm spectrogram, after remaster"></a><figcaption>After</figcaption></figure>
+</div>
+</div>
+
+<div class="track-block">
+<h3>7. The Last One Awake</h3>
+<div class="players">
+<label>Before<audio controls preload="none" src="ab/07-before.mp3"></audio></label>
+<label>After<audio controls preload="none" src="ab/07-after.mp3"></audio></label>
+</div>
+<div class="spec">
+<figure><a href="spectrograms/07-before-30s.jpg"><img src="spectrograms/07-before-30s.jpg" alt="The Last One Awake spectrogram, before remaster"></a><figcaption>Before</figcaption></figure>
+<figure><a href="spectrograms/07-after-30s.jpg"><img src="spectrograms/07-after-30s.jpg" alt="The Last One Awake spectrogram, after remaster"></a><figcaption>After</figcaption></figure>
+</div>
+</div>
+
+<h2>How to print the insert</h2>
+<div class="notes">
+<ol>
+<li>Open the <a href="inserts/final.pdf">print-ready PDF</a>.</li>
+<li>Use US Letter paper, landscape.</li>
+<li>Print at Actual Size / 100%. Do not use Fit to Page.</li>
+<li>A color printer will show the gold and green as designed. A black-and-white laser (including the HP M209) will print it in grayscale.</li>
+<li>Cut at the crop marks. The extra dark green just outside those marks is a 1/8 inch bleed and should be trimmed away.</li>
+<li>Fold at the FOLD marks. The song list is on the left, the cover on the right. After you fold it, the cover faces out in the jewel case.</li>
+</ol>
+</div>
+
+<h2>How to burn an Audio CD</h2>
+<div class="notes">
+<p>These notes are for a standard Audio CD (Red Book), about 44 minutes 58 seconds. Use a blank CD-R (80-minute / 700 MB). This is an Audio CD, not a data disc of files.</p>
+<ol>
+<li>On this PC the burn-ready tracks are 16-bit, 44.1 kHz WAV files in <code>M:\Music\Sounds from the Farm\CD-Burn</code>. Do not burn the 24-bit remaster WAVs or the MP3s if you want a disc that plays in a regular CD player.</li>
+<li>Open Windows Media Player and go to the Burn tab. Choose Audio CD (not Data CD).</li>
+<li>Add the seven tracks in this order, or open the playlist <code>Sounds From The Farm.wpl</code> / <code>Sounds From The Farm.m3u</code> from that folder:<br>
+01 Mockery &middot; 02 The Storm &middot; 03 Green Frog Chorus &middot; 04 Drops From The Sky &middot; 05 The Return Of The Cicadas &middot; 06 Chimes In The Storm &middot; 07 The Last One Awake.</li>
+<li>Put a blank CD-R in the Dell DVD drive (E:).</li>
+<li>Click Start burn. Wait until it finishes before you eject the disc.</li>
+</ol>
+<p>The file <code>cover.jpg</code> in the CD-Burn folder is the selected cover art for the printed insert. It is not burned onto an Audio CD. If ImgBurn or CDBurnerXP is used later, the file <code>Sounds From The Farm.cue</code> carries the track titles and Varri Green Farm CD-Text.</p>
+</div>
+
+<p class="quiet">The seven remastered 320k MP3s are also in the Desktop folder <code>Sounds From The Farm</code>, songs only.</p>
+<p class="back"><a href="/" class="btn-back">Home</a></p>
+</main>
+<footer><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><a href="https://www.google.com/maps/dir/?api=1&amp;destination=12847+Hwy+441+SE%2C+Okeechobee%2C+FL+34974" target="_blank" rel="noopener">12847 Hwy 441 SE, Okeechobee, FL 34974</a></span><span class="fsep"></span><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><a href="tel:+17723338687">772-333-8687</a></span></footer>
+</body></html>
