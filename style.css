@@ -9,6 +9,8 @@ main{padding:20px 16px 40px;max-width:720px;margin:0 auto}
 img{max-width:100%;height:auto;display:block;margin:0 auto}
 h1,h2{color:#f5a623}h2{margin:24px 0 8px;font-size:1.4em}
 p,li{font-size:1.1em;line-height:1.55}ul{list-style:none;padding:0}
+h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote,address,dt,dd{text-align:center}
+table{margin-left:auto;margin-right:auto}th,td{text-align:center}
 a{color:#f5a623}hr{width:70%}
 footer{font-size:clamp(1em,1.5vw,1.25em);padding:18px 10px 24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 24px}
 footer .fi{display:inline-flex;align-items:center;gap:8px}footer a{color:#ffd700;text-decoration:none}

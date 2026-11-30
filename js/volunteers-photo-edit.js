@@ -38,7 +38,7 @@
     '#vgf-photo-edit button.on{background:#f5a623}' +
     '#vgf-photo-edit .add{display:inline-block;background:#33cc33;color:#0b1a0b;padding:12px 22px;border-radius:6px;font-size:1.25em;cursor:pointer;margin:8px}' +
     '#vgf-photo-edit .add input{display:none}' +
-    '#vgf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0;text-align:left}' +
+    '#vgf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0;text-align:center}' +
     '#vgf-grid div{position:relative;border:1px solid #f5a623;border-radius:4px;overflow:hidden;aspect-ratio:1;background:rgba(0,0,0,.55)}' +
     '#vgf-grid img{width:100%;height:100%;object-fit:cover;display:block}' +
     '#vgf-grid button.x{position:absolute;top:4px;right:4px;margin:0;padding:4px 8px;background:#8c1c1c;color:#fff;border:2px solid #fff;font-size:.85em}' +
