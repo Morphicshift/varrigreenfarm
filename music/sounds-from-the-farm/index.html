@@ -24,10 +24,11 @@ main.sftf table.tracks a.dl-song,main.sftf table.tracks a.play-song{display:inli
 main.sftf table.tracks a.dl-song:hover,main.sftf table.tracks a.dl-song:focus-visible,main.sftf table.tracks a.play-song:hover,main.sftf table.tracks a.play-song:focus-visible{background:#ffe36a;color:#071c12}
 main.sftf table.tracks td.dl a + a{margin-left:6px}
 @media (max-width:400px){main.sftf table.tracks th.dl,main.sftf table.tracks td.dl{padding-left:4px;padding-right:4px}main.sftf table.tracks a.dl-song,main.sftf table.tracks a.play-song{padding:3px 8px;font-size:11px}main.sftf table.tracks td.dl a + a{margin-left:4px}}
-a.dl{display:inline-block;color:#071c12;background:#f5c518;text-decoration:none;padding:7px 14px;border:2px solid #f5c518;border-radius:5px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;letter-spacing:.5px}
-a.dl:hover{background:transparent;color:#f5c518}
-a.dl-all{margin:8px 8px 18px;font-size:1.15em;padding:10px 18px}
-.fmt{color:#33cc33;margin-left:8px;font-size:.95em}
+main.sftf .all-dl{width:min(100%,720px);margin:10px auto 0;text-align:right}
+main.sftf a.dl-all{display:inline-block;color:#071c12;background:#f5c518;text-decoration:none;padding:4px 12px;border:0;border-radius:4px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;font-size:13px;letter-spacing:.4px;line-height:1.2}
+main.sftf a.dl-all:hover,main.sftf a.dl-all:focus-visible{background:#ffe36a;color:#071c12}
+main.sftf .all-dl .fmt{display:inline-block;margin-left:8px;color:#7a9a62;font-size:11px;letter-spacing:.02em;vertical-align:middle}
+@media (max-width:400px){main.sftf .all-dl{text-align:center}main.sftf .all-dl .fmt{display:block;margin:6px 0 0}}
 .album-copy{margin:28px auto 8px;color:#f5c518;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.04em}
 </style>
 </head>
@@ -41,8 +42,6 @@ a.dl-all{margin:8px 8px 18px;font-size:1.15em;padding:10px 18px}
 <p class="sub">A 2006 field recording &middot; seven programs &middot; 44:58</p>
 <p class="free-line">Free download</p>
 <p class="lead">Nature recordings made at Varri Green Farm in Okeechobee, Florida, in 2006. The seven programs are here as remastered 320k MP3s, free to download. Take the songs, the cover, and the CD insert.</p>
-<p><a class="dl dl-all" href="https://github.com/Morphicshift/varrigreenfarm/releases/download/sounds-from-the-farm/Sounds-From-The-Farm.zip">Download all (zip)</a> <span class="fmt">7 songs + cover + insert &middot; 107 MB</span></p>
-
 <table class="tracks">
 <thead><tr><th>No.</th><th>Title</th><th>Time</th><th class="dl"></th></tr></thead>
 <tbody>
@@ -56,6 +55,7 @@ a.dl-all{margin:8px 8px 18px;font-size:1.15em;padding:10px 18px}
 </tbody>
 <tfoot><tr><td></td><td>Total</td><td>44:58</td><td></td></tr></tfoot>
 </table>
+<p class="all-dl"><a class="dl-all" href="https://github.com/Morphicshift/varrigreenfarm/releases/download/sounds-from-the-farm/Sounds-From-The-Farm.zip">Download all (zip)</a><span class="fmt">7 songs + cover + insert &middot; 107 MB</span></p>
 
 <p class="album-copy">Copyright (c) 2006 Varri Green Farm</p>
 <p class="back"><a href="/" class="btn-back">Home</a></p>
