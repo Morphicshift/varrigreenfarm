@@ -145,15 +145,15 @@ main.ms table.tracks td.coming-soon,main.ms table.tracks tr.pending td.time{colo
       play.href = url;
       const a = document.getElementById('dl'+i);
       a.href = url;
-      trackFiles.push({name: (t.file || ((String(t.num).padStart(2,'0'))+' - '+t.title+'.mp3')), url:url});
+      trackFiles.push({name: (t.file || ((String(t.num).padStart(2,'0'))+' - '+t.title+'.mp3')), url:url, title:t.title, seconds:t.seconds});
     }
     const playAll = document.getElementById('play-all');
     if(playAll){
       let m3u = '#EXTM3U\n';
-      tracks.forEach((t, i) => {
-        const dur = (t.seconds != null) ? Math.round(t.seconds) : -1;
-        const title = (t.title || ('Track '+t.num)).replace(/\r?\n/g,' ');
-        m3u += '#EXTINF:'+dur+','+title+'\n'+trackFiles[i].url+'\n';
+      trackFiles.forEach(f => {
+        const dur = (f.seconds != null) ? Math.round(f.seconds) : -1;
+        const title = (f.title || f.name).replace(/\r?\n/g,' ');
+        m3u += '#EXTINF:'+dur+','+title+'\n'+f.url+'\n';
       });
       const playlistUrl = blobUrl(new TextEncoder().encode(m3u), 'audio/x-mpegurl');
       urls.push(playlistUrl);
