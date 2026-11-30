@@ -43,7 +43,6 @@ main.ms table.tracks td.coming-soon,main.ms table.tracks tr.pending td.time{colo
 #err{color:#ff8a65;min-height:1.4em;margin:12px 0 0}
 #songs{display:none}
 .album-copy{margin:28px auto 8px;color:#f5c518;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.04em}
-.back-art{display:block;width:100%;max-width:520px;height:auto;margin:28px auto 8px;border:2px solid #f5a623;border-radius:6px}
 </style>
 </head>
 <body>
@@ -125,11 +124,8 @@ main.ms table.tracks td.coming-soon,main.ms table.tracks tr.pending td.time{colo
     h.push('</tbody><tfoot><tr><td></td><td>Total</td><td>'+ (manifest.total || fmtTotal(tracks)) +'</td><td></td></tr></tfoot></table>');
     const readyCount = tracks.filter(t => !t.pending).length;
     const pendingCount = tracks.length - readyCount;
-    const note = pendingCount ? (readyCount + ' songs + cover + insert &middot; track 8 coming soon') : (tracks.length + ' songs + cover + insert');
+    const note = pendingCount ? (readyCount + ' songs + cover &middot; track 8 coming soon') : (tracks.length + ' songs + cover');
     h.push('<p class="all-dl"><a class="play-all" id="play-all" target="_blank" rel="noopener">Play all</a><a class="dl-all" id="dl-all" href="#" role="button">Download all (zip)</a><span class="fmt" id="dl-all-note">'+note+'</span></p>');
-    if(manifest.back){
-      h.push('<img class="back-art" id="back-art" alt="The Metamorphic Shift back insert">');
-    }
     h.push('<p class="album-copy">All songs copyright (c) 1998 - Metamorphic Shift except for * copyright (c) 1986 - Doc Dart</p>');
     h.push('<p class="back"><a href="../../contact.html" class="btn-back">Contact</a></p>');
     songs.innerHTML = h.join('');
@@ -175,10 +171,6 @@ main.ms table.tracks td.coming-soon,main.ms table.tracks tr.pending td.time{colo
           }
           const coverRes = await fetch('cover.jpg');
           if(coverRes.ok) folder.file('cover.jpg', await coverRes.arrayBuffer());
-          if(manifest.back){
-            const backBytes = await fetchDecrypted(manifest.back.enc);
-            folder.file('back.jpg', backBytes);
-          }
           const blob = await zip.generateAsync({type:'blob'});
           const zurl = URL.createObjectURL(blob);
           urls.push(zurl);
@@ -195,13 +187,6 @@ main.ms table.tracks td.coming-soon,main.ms table.tracks tr.pending td.time{colo
           allBtn.removeAttribute('aria-busy');
         }
       });
-    }
-    if(manifest.back){
-      const bytes = await fetchDecrypted(manifest.back.enc);
-      const url = blobUrl(bytes, manifest.back.mime || 'image/jpeg');
-      urls.push(url);
-      const img = document.getElementById('back-art');
-      if(img) img.src = url;
     }
   }
 
