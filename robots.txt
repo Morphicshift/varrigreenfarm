@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /visitors.html
 Disallow: /family/
+Disallow: /music/the-metamorphic-shift/
 Disallow: /merch.html
 
 Sitemap: https://www.varrigreenfarm.com/sitemap.xml
