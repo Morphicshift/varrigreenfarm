@@ -19,16 +19,10 @@ main.sftf table.tracks th{color:#f5a623;font-family:"Barlow Condensed",Arial Nar
 main.sftf table.tracks td.num{color:#33cc33;width:2.4em}
 main.sftf table.tracks td.time,main.sftf table.tracks tfoot td{color:#ffd700;text-align:right;white-space:nowrap}
 main.sftf table.tracks tfoot td{border-bottom:none;color:#f5a623;font-weight:700}
-.track-block{max-width:288px;width:100%;margin:6px auto;background:rgba(0,0,0,.55);border:1px solid #f5a623;border-radius:4px;padding:6px 8px 7px;text-align:left;box-sizing:border-box}
-.track-head{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
-.track-head h3{margin:0;flex:1;color:#f5a623;font-family:"Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.2px;font-size:.95em}
-.track-head .num{color:#33cc33;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;font-size:.85em}
-.track-head .time{color:#ffd700;white-space:nowrap;font-size:.85em}
-.track-block audio{width:100%;height:32px;margin:2px 0 4px}
-.dlp{margin:0}
-.track-block a.dl{display:inline-block;color:#071c12;background:#f5c518;text-decoration:none;padding:3px 8px;border:2px solid #f5c518;border-radius:3px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;letter-spacing:.3px;font-size:.75em}
-.track-block a.dl:hover{background:transparent;color:#f5c518}
-.track-block .fmt{color:#33cc33;margin-left:6px;font-size:.75em}
+main.sftf table.tracks th.dl,main.sftf table.tracks td.dl{width:1%;text-align:center;padding-left:6px;padding-right:6px;white-space:nowrap;vertical-align:middle}
+main.sftf table.tracks a.dl-song{display:inline-block;color:#071c12;background:#f5c518;text-decoration:none;padding:3px 10px;border:0;border-radius:4px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;font-size:12px;letter-spacing:.4px;line-height:1.2}
+main.sftf table.tracks a.dl-song:hover,main.sftf table.tracks a.dl-song:focus-visible{background:#ffe36a;color:#071c12}
+@media (max-width:400px){main.sftf table.tracks th.dl,main.sftf table.tracks td.dl{padding-left:4px;padding-right:4px}main.sftf table.tracks a.dl-song{padding:3px 8px;font-size:11px}}
 a.dl{display:inline-block;color:#071c12;background:#f5c518;text-decoration:none;padding:7px 14px;border:2px solid #f5c518;border-radius:5px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;letter-spacing:.5px}
 a.dl:hover{background:transparent;color:#f5c518}
 a.dl-all{margin:8px 8px 18px;font-size:1.15em;padding:10px 18px}
@@ -45,52 +39,22 @@ a.dl-all{margin:8px 8px 18px;font-size:1.15em;padding:10px 18px}
 <h1>SOUNDS FROM THE FARM</h1>
 <p class="sub">A 2006 field recording &middot; seven programs &middot; 44:58</p>
 <p class="free-line">Free download</p>
-<p class="lead">Nature recordings made at Varri Green Farm in Okeechobee, Florida, in 2006. The seven programs are here as remastered 320k MP3s, free to play or download. Take the songs, the cover, and the CD insert.</p>
+<p class="lead">Nature recordings made at Varri Green Farm in Okeechobee, Florida, in 2006. The seven programs are here as remastered 320k MP3s, free to download. Take the songs, the cover, and the CD insert.</p>
 <p><a class="dl dl-all" href="https://github.com/Morphicshift/varrigreenfarm/releases/download/sounds-from-the-farm/Sounds-From-The-Farm.zip">Download all (zip)</a> <span class="fmt">7 songs + cover + insert &middot; 107 MB</span></p>
 
 <table class="tracks">
-<thead><tr><th>No.</th><th>Title</th><th>Time</th></tr></thead>
+<thead><tr><th>No.</th><th>Title</th><th>Time</th><th class="dl"></th></tr></thead>
 <tbody>
-<tr><td class="num">1</td><td>Mockery</td><td class="time">6:31</td></tr><tr><td class="num">2</td><td>The Storm</td><td class="time">2:01</td></tr><tr><td class="num">3</td><td>Green Frog Chorus</td><td class="time">13:07</td></tr><tr><td class="num">4</td><td>Drops From The Sky</td><td class="time">6:11</td></tr><tr><td class="num">5</td><td>The Return Of The Cicadas</td><td class="time">5:49</td></tr><tr><td class="num">6</td><td>Chimes In The Storm</td><td class="time">5:56</td></tr><tr><td class="num">7</td><td>The Last One Awake</td><td class="time">5:22</td></tr>
+<tr><td class="num">1</td><td>Mockery</td><td class="time">6:31</td><td class="dl"><a class="dl-song" href="audio/01-mockery.mp3" download="01 - Mockery.mp3" aria-label="Download Mockery">DOWNLOAD</a></td></tr>
+<tr><td class="num">2</td><td>The Storm</td><td class="time">2:01</td><td class="dl"><a class="dl-song" href="audio/02-the-storm.mp3" download="02 - The Storm.mp3" aria-label="Download The Storm">DOWNLOAD</a></td></tr>
+<tr><td class="num">3</td><td>Green Frog Chorus</td><td class="time">13:07</td><td class="dl"><a class="dl-song" href="audio/03-green-frog-chorus.mp3" download="03 - Green Frog Chorus.mp3" aria-label="Download Green Frog Chorus">DOWNLOAD</a></td></tr>
+<tr><td class="num">4</td><td>Drops From The Sky</td><td class="time">6:11</td><td class="dl"><a class="dl-song" href="audio/04-drops-from-the-sky.mp3" download="04 - Drops From The Sky.mp3" aria-label="Download Drops From The Sky">DOWNLOAD</a></td></tr>
+<tr><td class="num">5</td><td>The Return Of The Cicadas</td><td class="time">5:49</td><td class="dl"><a class="dl-song" href="audio/05-the-return-of-the-cicadas.mp3" download="05 - The Return Of The Cicadas.mp3" aria-label="Download The Return Of The Cicadas">DOWNLOAD</a></td></tr>
+<tr><td class="num">6</td><td>Chimes In The Storm</td><td class="time">5:56</td><td class="dl"><a class="dl-song" href="audio/06-chimes-in-the-storm.mp3" download="06 - Chimes In The Storm.mp3" aria-label="Download Chimes In The Storm">DOWNLOAD</a></td></tr>
+<tr><td class="num">7</td><td>The Last One Awake</td><td class="time">5:22</td><td class="dl"><a class="dl-song" href="audio/07-the-last-one-awake.mp3" download="07 - The Last One Awake.mp3" aria-label="Download The Last One Awake">DOWNLOAD</a></td></tr>
 </tbody>
-<tfoot><tr><td></td><td>Total</td><td>44:58</td></tr></tfoot>
+<tfoot><tr><td></td><td>Total</td><td>44:58</td><td></td></tr></tfoot>
 </table>
-
-<div class="track-block">
-<div class="track-head"><span class="num">01</span><h3>Mockery</h3><span class="time">6:31</span></div>
-<audio controls preload="none" src="audio/01-mockery.mp3">Your browser does not support audio. <a href="audio/01-mockery.mp3" download="01 - Mockery.mp3">Download Mockery</a></audio>
-<p class="dlp"><a class="dl" href="audio/01-mockery.mp3" download="01 - Mockery.mp3">Download</a> <span class="fmt">320k MP3</span></p>
-</div>
-<div class="track-block">
-<div class="track-head"><span class="num">02</span><h3>The Storm</h3><span class="time">2:01</span></div>
-<audio controls preload="none" src="audio/02-the-storm.mp3">Your browser does not support audio. <a href="audio/02-the-storm.mp3" download="02 - The Storm.mp3">Download The Storm</a></audio>
-<p class="dlp"><a class="dl" href="audio/02-the-storm.mp3" download="02 - The Storm.mp3">Download</a> <span class="fmt">320k MP3</span></p>
-</div>
-<div class="track-block">
-<div class="track-head"><span class="num">03</span><h3>Green Frog Chorus</h3><span class="time">13:07</span></div>
-<audio controls preload="none" src="audio/03-green-frog-chorus.mp3">Your browser does not support audio. <a href="audio/03-green-frog-chorus.mp3" download="03 - Green Frog Chorus.mp3">Download Green Frog Chorus</a></audio>
-<p class="dlp"><a class="dl" href="audio/03-green-frog-chorus.mp3" download="03 - Green Frog Chorus.mp3">Download</a> <span class="fmt">320k MP3</span></p>
-</div>
-<div class="track-block">
-<div class="track-head"><span class="num">04</span><h3>Drops From The Sky</h3><span class="time">6:11</span></div>
-<audio controls preload="none" src="audio/04-drops-from-the-sky.mp3">Your browser does not support audio. <a href="audio/04-drops-from-the-sky.mp3" download="04 - Drops From The Sky.mp3">Download Drops From The Sky</a></audio>
-<p class="dlp"><a class="dl" href="audio/04-drops-from-the-sky.mp3" download="04 - Drops From The Sky.mp3">Download</a> <span class="fmt">320k MP3</span></p>
-</div>
-<div class="track-block">
-<div class="track-head"><span class="num">05</span><h3>The Return Of The Cicadas</h3><span class="time">5:49</span></div>
-<audio controls preload="none" src="audio/05-the-return-of-the-cicadas.mp3">Your browser does not support audio. <a href="audio/05-the-return-of-the-cicadas.mp3" download="05 - The Return Of The Cicadas.mp3">Download The Return Of The Cicadas</a></audio>
-<p class="dlp"><a class="dl" href="audio/05-the-return-of-the-cicadas.mp3" download="05 - The Return Of The Cicadas.mp3">Download</a> <span class="fmt">320k MP3</span></p>
-</div>
-<div class="track-block">
-<div class="track-head"><span class="num">06</span><h3>Chimes In The Storm</h3><span class="time">5:56</span></div>
-<audio controls preload="none" src="audio/06-chimes-in-the-storm.mp3">Your browser does not support audio. <a href="audio/06-chimes-in-the-storm.mp3" download="06 - Chimes In The Storm.mp3">Download Chimes In The Storm</a></audio>
-<p class="dlp"><a class="dl" href="audio/06-chimes-in-the-storm.mp3" download="06 - Chimes In The Storm.mp3">Download</a> <span class="fmt">320k MP3</span></p>
-</div>
-<div class="track-block">
-<div class="track-head"><span class="num">07</span><h3>The Last One Awake</h3><span class="time">5:22</span></div>
-<audio controls preload="none" src="audio/07-the-last-one-awake.mp3">Your browser does not support audio. <a href="audio/07-the-last-one-awake.mp3" download="07 - The Last One Awake.mp3">Download The Last One Awake</a></audio>
-<p class="dlp"><a class="dl" href="audio/07-the-last-one-awake.mp3" download="07 - The Last One Awake.mp3">Download</a> <span class="fmt">320k MP3</span></p>
-</div>
 
 <p class="album-copy">Copyright (c) 2006 Varri Green Farm</p>
 <p class="back"><a href="/" class="btn-back">Home</a></p>
