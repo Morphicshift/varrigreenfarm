@@ -44,6 +44,9 @@ h1{font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;letter
 .lb .next{right:12px;top:50%;transform:translateY(-50%)}
 .lb .x:hover,.lb .navbtn:hover{background:#f5a623;color:#0b1a0b}
 .dl{display:inline-block;text-decoration:none;padding:8px 16px;font-size:1em}
+.back{margin:28px auto 8px;text-align:center}
+.btn-back{display:inline-block;color:#f5c518;text-decoration:none;padding:8px 14px;border:2px solid #f5c518;border-radius:5px;text-transform:uppercase;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;font-size:1.05em;letter-spacing:.5px}
+.btn-back:hover{background:#f5c518;color:#071c12}
 @media (max-width:560px){.lb .prev,.lb .next{top:auto;bottom:8px;transform:none}.lb img{max-height:calc(100vh - 200px)}}
 body.lb-on{overflow:hidden}
 .ph{width:100%;height:100%;background:rgba(245,166,35,.12)}
@@ -61,6 +64,7 @@ body.lb-on{overflow:hidden}
     <p id="err" role="status" aria-live="polite"></p>
   </form>
   <div id="gallery"></div>
+  <p class="back"><a href="/" class="btn-back">Home</a></p>
 </div>
 <div class="lb" id="lb" hidden>
   <button type="button" class="x" id="lb-close" aria-label="Close">&times;</button>

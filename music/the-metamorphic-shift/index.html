@@ -127,7 +127,7 @@ main.ms table.tracks td.coming-soon,main.ms table.tracks tr.pending td.time{colo
     const note = pendingCount ? (readyCount + ' songs + cover &middot; track 8 coming soon') : (tracks.length + ' songs + cover');
     h.push('<p class="all-dl"><a class="play-all" id="play-all" target="_blank" rel="noopener">Play all</a><a class="dl-all" id="dl-all" href="#" role="button">Download all (zip)</a><span class="fmt" id="dl-all-note">'+note+'</span></p>');
     h.push('<p class="album-copy">All songs copyright (c) 1998 - Metamorphic Shift except for * copyright (c) 1986 - Doc Dart</p>');
-    h.push('<p class="back"><a href="../../contact.html" class="btn-back">Contact</a></p>');
+    h.push('<p class="back"><a href="/" class="btn-back">Home</a></p>');
     songs.innerHTML = h.join('');
     gate.style.display = 'none';
     songs.style.display = 'block';
